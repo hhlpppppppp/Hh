@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!!! هشدار امنیتی !!!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            cursor: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        /* ماشه برای شروع */
+        .trigger-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            background: #000;
+            transition: opacity 2s;
+        }
+        
+        .trigger-title {
+            font-size: 3.5rem;
+            color: #ff0000;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #ff0000;
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        .trigger-subtitle {
+            font-size: 1.5rem;
+            color: #ff5555;
+            text-align: center;
+            margin-bottom: 50px;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .trigger-button {
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            background: #ff0000;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px #ff0000;
+            animation: buttonPulse 2s infinite;
+        }
+        
+        .trigger-button:hover {
+            background: #ff5555;
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #ff0000;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 0 30px #ff0000; }
+            50% { box-shadow: 0 0 60px #ff0000; }
+            100% { box-shadow: 0 0 30px #ff0000; }
+        }
+        
+        /* هشدار هک */
+        .hack-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hack-warning-text {
+            font-size: 6rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 0 0 50px #ff0000;
+            animation: warningPulse 0.3s infinite alternate;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 10px;
+            line-height: 1.3;
+        }
+        
+        @keyframes warningPulse {
+            0% { 
+                text-shadow: 0 0 30px #ff0000; 
+                transform: scale(1); 
+            }
+            100% { 
+                text-shadow: 0 0 100px #ff0000, 0 0 150px #ff0000; 
+                transform: scale(1.05); 
+            }
+        }
+        
+        .hack-subtext {
+            font-size: 2.5rem;
+            color: #ff5555;
+            margin-top: 50px;
+            text-align: center;
+            animation: blink 0.8s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* ماتریکس بی‌پایان */
+        .matrix-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 9998;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .matrix-column {
+            position: absolute;
+            color: #0f0;
+            font-size: 24px;
+            text-shadow: 0 0 10px #0f0;
+            opacity: 0.9;
+            font-weight: bold;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+            animation: matrixFall linear infinite;
+        }
+        
+        @keyframes matrixFall {
+            0% { 
+                transform: translateY(-100%); 
+                opacity: 0; 
+            }
+            5% { 
+                opacity: 1; 
+            }
+            95% { 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(100vh); 
+                opacity: 0; 
+            }
+        }
+        
+        /* پیام‌های ترسناک تصادفی */
+        .scary-message {
+            position: fixed;
+            color: #ff0000;
+            font-size: 4rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px #ff0000;
+            text-align: center;
+            z-index: 10001;
+            animation: scaryMessage 5s linear forwards;
+            pointer-events: none;
+            font-family: 'Courier New', monospace;
+        }
+        
+        @keyframes scaryMessage {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5) rotate(-10deg); 
+            }
+            10% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+            90% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: scale(1.5) rotate(10deg); 
+            }
+        }
+        
+        /* افکت چشمک‌زن قرمز */
+        .red-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ff0000;
+            z-index: 10002;
+            opacity: 0;
+            pointer-events: none;
+            animation: redFlash 0.5s linear;
+        }
+        
+        @keyframes redFlash {
+            0% { opacity: 0; }
+            10% { opacity: 0.7; }
+            30% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+            70% { opacity: 0.3; }
+            90% { opacity: 0.7; }
+            100% { opacity: 0; }
+        }
+        
+        /* مکان‌نمای اختصاصی */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #ff0000;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10003;
+            mix-blend-mode: difference;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        
+        /* جلوگیری از کلیک راست و کلیدهای ترکیبی */
+        .no-escape {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20000;
+            background: transparent;
+        }
+        
+        /* پیام خطا شبیه ویندوز */
+        .error-window {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #c0c0c0;
+            border: 3px solid #000;
+            padding: 0;
+            z-index: 10004;
+            min-width: 400px;
+            display: none;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+        }
+        
+        .error-title {
+            background: #000080;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .error-content {
+            padding: 30px 20px;
+            color: #000;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .error-button {
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            padding: 5px 15px;
+            margin: 0 10px 20px;
+            cursor: pointer;
+        }
+        
+        /* ارور تمام صفحه */
+        .fullscreen-error {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0000aa;
+            color: #fff;
+            z-index: 10005;
+            display: none;
+            font-family: 'Courier New', monospace;
+            padding: 50px;
+            overflow: auto;
+            white-space: pre;
+            font-size: 1.2rem;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- ماشه شروع -->
+    <div class="trigger-container" id="triggerContainer">
+        <div class="trigger-title">⚠️ سیستم تشخیص نفوذ ⚠️</div>
+        <div class="trigger-subtitle">این سیستم برای بررسی آسیب‌پذیری‌های امنیتی طراحی شده است</div>
+        <button class="trigger-button" id="triggerButton">
+            شروع اسکن <i class="fas fa-radiation"></i>
+        </button>
+        <div style="margin-top: 50px; color: #666; font-size: 0.9rem;">
+            با کلیک بر روی دکمه، سیستم امنیتی فعال خواهد شد
+        </div>
+    </div>
+    
+    <!-- هشدار هک -->
+    <div class="hack-warning" id="hackWarning">
+        <div class="hack-warning-text">YOUR SYSTEM IS HACKED</div>
+        <div class="hack-subtext">ACCESS DENIED - NO ESCAPE</div>
+    </div>
+    
+    <!-- ماتریکس بی‌پایان -->
+    <div class="matrix-scene" id="matrixScene"></div>
+    
+    <!-- مکان‌نمای سفارشی -->
+    <div class="custom-cursor" id="customCursor"></div>
+    
+    <!-- لایه جلوگیری از فرار -->
+    <div class="no-escape" id="noEscape"></div>
+    
+    <!-- پنجره خطا -->
+    <div class="error-window" id="errorWindow">
+        <div class="error-title">⚠️ Critical System Error ⚠️</div>
+        <div class="error-content">
+            <p style="margin-bottom: 20px;">FATAL ERROR: SYSTEM COMPROMISED</p>
+            <p>All security protocols have been breached.</p>
+            <p>System control has been transferred to external entity.</p>
+            <p style="margin-top: 20px; color: #ff0000; font-weight: bold;">NO RECOVERY POSSIBLE</p>
+            <div style="margin-top: 30px;">
+                <button class="error-button" id="fakeOkButton">OK</button>
+                <button class="error-button" id="fakeCancelButton">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ارور تمام صفحه -->
+    <div class="fullscreen-error" id="fullscreenError"></div>
+
+    <script>
+        // کاراکترهای ماتریکس
+        const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+        
+        // پیام‌های ترسناک
+        const scaryMessages = [
+            "SYSTEM BREACHED",
+            "ACCESS DENIED",
+            "NO ESCAPE",
+            "YOUR DATA IS MINE",
+            "I AM INSIDE YOUR SYSTEM",
+            "TERMINAL LOCKED",
+            "CONNECTION LOST",
+            "CRITICAL FAILURE",
+            "YOU CANNOT ESCAPE",
+            "SYSTEM OVERRIDE",
+            "CONTROL TRANSFERRED",
+            "INTRUDER DETECTED",
+            "SECURITY COMPROMISED",
+            "FATAL ERROR",
+            "ALL DATA CORRUPTED",
+            "PERMANENT LOCK",
+            "NO RECOVERY POSSIBLE",
+            "YOUR FILES ARE ENCRYPTED",
+            "PAYMENT REQUIRED",
+            "SYSTEM DESTABILIZED"
+        ];
+        
+        // کدهای ارور جعلی
+        const errorCodes = [
+            "ERROR 0x0000001A: MEMORY_MANAGEMENT",
+            "ERROR 0x0000003B: SYSTEM_SERVICE_EXCEPTION", 
+            "ERROR 0x00000050: PAGE_FAULT_IN_NONPAGED_AREA",
+            "ERROR 0x0000007E: SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+            "ERROR 0x0000007F: UNEXPECTED_KERNEL_MODE_TRAP",
+            "ERROR 0x000000D1: DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+            "ERROR 0x00000133: DPC_WATCHDOG_VIOLATION",
+            "ERROR 0xC000021A: STATUS_SYSTEM_PROCESS_TERMINATED",
+            "ERROR 0x80070005: E_ACCESSDENIED",
+            "ERROR 0x80070035: NETWORK_PATH_NOT_FOUND",
+            "ERROR 0x80004005: UNSPECIFIED_ERROR",
+            "ERROR 0x80070057: INVALID_PARAMETER",
+            "ERROR 0x80070002: FILE_NOT_FOUND",
+            "ERROR 0x80070003: PATH_NOT_FOUND",
+            "ERROR 0x80070006: HANDLE_INVALID",
+            "ERROR 0x8007000E: OUT_OF_MEMORY",
+            "ERROR 0x800700AA: RESOURCE_UNAVAILABLE"
+        ];
+        
+        // عناصر DOM
+        const triggerContainer = document.getElementById('triggerContainer');
+        const triggerButton = document.getElementById('triggerButton');
+        const hackWarning = document.getElementById('hackWarning');
+        const matrixScene = document.getElementById('matrixScene');
+        const customCursor = document.getElementById('customCursor');
+        const noEscape = document.getElementById('noEscape');
+        const errorWindow = document.getElementById('errorWindow');
+        const fakeOkButton = document.getElementById('fakeOkButton');
+        const fakeCancelButton = document.getElementById('fakeCancelButton');
+        const fullscreenError = document.getElementById('fullscreenError');
+        
+        // وضعیت برنامه
+        let isHacked = false;
+        let matrixInterval;
+        let scaryInterval;
+        let flashInterval;
+        let errorInterval;
+        let cursorInterval;
+        
+        // شروع هک با کلیک بر روی دکمه
+        triggerButton.addEventListener('click', startHackSequence);
+        
+        // شروع توالی هک
+        function startHackSequence() {
+            // مخفی کردن ماشه شروع
+            triggerContainer.style.opacity = '0';
+            
+            // جلوگیری از کلیک بیشتر
+            triggerButton.disabled = true;
+            
+            setTimeout(() => {
+                triggerContainer.style.display = 'none';
+                
+                // نمایش هشدار هک
+                hackWarning.style.display = 'flex';
+                
+                // پخش صدای هشدار
+                playEmergencySound();
+                
+                // بعد از ۵ ثانیه، شروع ماتریکس بی‌پایان
+                setTimeout(() => {
+                    hackWarning.style.display = 'none';
+                    startInfiniteHack();
+                }, 5000);
+            }, 2000);
+        }
+        
+        // شروع هک بی‌پایان
+        function startInfiniteHack() {
+            isHacked = true;
+            
+            // نمایش ماتریکس
+            matrixScene.style.display = 'block';
+            
+            // فعال کردن لایه جلوگیری از فرار
+            noEscape.style.display = 'block';
+            
+            // ایجاد ماتریکس
+            createMatrixColumns();
+            
+            // شروع افکت‌های مختلف
+            matrixInterval = setInterval(createMatrixColumns, 3000);
+            scaryInterval = setInterval(showScaryMessage, 8000);
+            flashInterval = setInterval(createRedFlash, 15000);
+            errorInterval = setInterval(showErrorWindow, 20000);
+            cursorInterval = setInterval(moveCursorRandomly, 100);
+            
+            // ایجاد ارور تمام صفحه بعد از ۳۰ ثانیه
+            setTimeout(showFullscreenError, 30000);
+            
+            // به هم زدن کاراکترهای ماتریکس هر ۱۰ ثانیه
+            setInterval(scrambleMatrixChars, 10000);
+            
+            // جلوگیری از کلیک راست و کلیدهای ترکیبی
+            setupEscapePrevention();
+        }
+        
+        // ایجاد ستون‌های ماتریکس
+        function createMatrixColumns() {
+            const matrixContainer = document.getElementById('matrixScene');
+            const fontSize = 24;
+            const columns = Math.floor(window.innerWidth / fontSize);
+            
+            // حداکثر ۵۰ ستون برای عملکرد بهتر
+            const maxColumns = Math.min(columns, 50);
+            
+            for (let i = 0; i < maxColumns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                
+                // موقعیت تصادفی
+                const leftPos = Math.random() * window.innerWidth;
+                column.style.left = leftPos + 'px';
+                
+                // سرعت تصادفی
+                const duration = Math.random() * 10 + 5;
+                column.style.animationDuration = duration + 's';
+                
+                // تاخیر تصادفی
+                const delay = Math.random() * 5;
+                column.style.animationDelay = delay + 's';
+                
+                // ایجاد متن ستون
+                let text = '';
+                const charCount = Math.floor(window.innerHeight / fontSize) + 10;
+                
+                for (let j = 0; j < charCount; j++) {
+                    const randomChar = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                    text += randomChar;
+                }
+                
+                column.textContent = text;
+                matrixContainer.appendChild(column);
+                
+                // حذف ستون پس از اتمام انیمیشن
+                setTimeout(() => {
+                    if (column.parentNode) {
+                        column.parentNode.removeChild(column);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // به هم زدن کاراکترهای ماتریکس
+        function scrambleMatrixChars() {
+            const columns = document.querySelectorAll('.matrix-column');
+            columns.forEach(column => {
+                let newText = '';
+                for (let i = 0; i < column.textContent.length; i++) {
+                    newText += matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                }
+                column.textContent = newText;
+                
+                // تغییر رنگ تصادفی
+                const colors = ['#0f0', '#0ff', '#f0f', '#ff0', '#f00'];
+                column.style.color = colors[Math.floor(Math.random() * colors.length)];
+            });
+        }
+        
+        // نمایش پیام ترسناک تصادفی
+        function showScaryMessage() {
+            if (!isHacked) return;
+            
+            const message = scaryMessages[Math.floor(Math.random() * scaryMessages.length)];
+            const messageElement = document.createElement('div');
+            messageElement.className = 'scary-message';
+            messageElement.textContent = message;
+            
+            // موقعیت تصادفی
+            const top = Math.random() * 70 + 15;
+            const left = Math.random() * 70 + 15;
+            messageElement.style.top = top + '%';
+            messageElement.style.left = left + '%';
+            
+            document.body.appendChild(messageElement);
+            
+            // حذف پیام بعد از انیمیشن
+            setTimeout(() => {
+                if (messageElement.parentNode) {
+                    messageElement.parentNode.removeChild(messageElement);
+                }
+            }, 5000);
+        }
+        
+        // ایجاد فلش قرمز
+        function createRedFlash() {
+            if (!isHacked) return;
+            
+            const flash = document.createElement('div');
+            flash.className = 'red-flash';
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                if (flash.parentNode) {
+                    flash.parentNode.removeChild(flash);
+                }
+            }, 500);
+        }
+        
+        // نمایش پنجره خطا
+        function showErrorWindow() {
+            if (!isHacked) return;
+            
+            // موقعیت تصادفی
+            const top = Math.random() * 50 + 25;
+            const left = Math.random() * 50 + 25;
+            errorWindow.style.top = top + '%';
+            errorWindow.style.left = left + '%';
+            
+   
